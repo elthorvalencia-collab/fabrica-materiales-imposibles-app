@@ -1,0 +1,66 @@
+name: Publicar Fábrica de Materiales Imposibles v1.0
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar sitio y restaurar iconos/APK firmado
+        run: |
+          mkdir -p _site/app
+          for item in index.html descarga.html manifest.json sw.js icon.svg \
+                      LICENSE AUTORIA.md README.md kit-lanzamiento.md; do
+            cp -r "$item" _site/
+          done
+          cp app/index.html _site/app/index.html
+          python3 scripts/decode-assets.py _site
+          sha256sum fabrica-materiales-imposibles.apk | tee apk-sha256.txt
+          ls -lh fabrica-materiales-imposibles.apk _site/index.html _site/app/index.html _site/descarga.html
+
+      - name: Activar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Desplegar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Publicar APK Android v1.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Fábrica de Materiales Imposibles v1.0
+          body: |
+            Descarga para Android de la Fábrica de Materiales Imposibles v1.0.
+            Laboratorio creativo de Héctor Valencia para inventar filtro de agua barato, pintura que enfría casas sin aire y baterías con materiales de la región de Tampico: moléculas en 3D, fichas de materiales candidatos con fuente y costo «por confirmar», inventor de materiales y VQE de hidrógeno en simulador local con experimento LiH preparado para IBM Quantum.
+            Trae códigos de regalo 🎁 para la familia, panel 👑 con PIN y pase libre e intro oficial Héctor Valencia v22.4.
+            © 2026 Héctor Valencia. Ciencia honesta: simulación, hipótesis y experimento real etiquetados por separado; ningún resultado se inventa.
+            Gratis en prueba; cobro por confirmar.
+            SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
+          files: |
+            fabrica-materiales-imposibles.apk
+            apk-sha256.txt
