@@ -1,5 +1,5 @@
-/* Fábrica de Materiales Imposibles v1.1 — © 2026 Héctor Valencia */
-const CACHE="fabrica-materiales-v2";
+/* Fábrica de Materiales Imposibles v1.2 — © 2026 Héctor Valencia */
+const CACHE="fabrica-materiales-v3";
 const ASSETS=["./","index.html","icon.svg","manifest.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

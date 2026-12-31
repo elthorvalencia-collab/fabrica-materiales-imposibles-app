@@ -85,7 +85,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
 <body>
 <header>
   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="11" fill="#fbbf24"/><g fill="none" stroke="#2dd4bf" stroke-width="4"><ellipse cx="50" cy="50" rx="44" ry="18"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(120 50 50)"/></g><circle cx="94" cy="50" r="6" fill="#fb7185"/><circle cx="28" cy="88" r="6" fill="#a78bfa"/><circle cx="28" cy="12" r="6" fill="#38bdf8"/></svg>
-  <div><h1>Fábrica de Materiales Imposibles</h1><div class="sub">Laboratorio de Héctor Valencia · Tampico · v1.1</div></div>
+  <div><h1>Fábrica de Materiales Imposibles</h1><div class="sub">Laboratorio de Héctor Valencia · Tampico · v1.2</div></div>
   <div class="sp"></div>
   <button class="iconbtn" id="btnSonido" title="Sonido" aria-label="Sonido">🔊</button>
   <button class="iconbtn" id="btnDuenoTop" title="Panel de dueño" aria-label="Panel de dueño">👑</button>
@@ -105,6 +105,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
     </div>
   </div>
   <div class="card" id="anuncioCard" style="display:none"><h3>📣 Aviso del dueño</h3><p id="anuncioTxt"></p></div>
+  <div class="card" id="informesCard" style="display:none"><h3>💬 ¿Quieres informes?</h3><p class="small">Escríbele directo a Héctor Valencia por WhatsApp: planes, la prueba de pintura de concha o un material para tu casa o negocio.</p><button class="btn" id="btnInformes">💬 Pedir informes por WhatsApp</button></div>
   <div class="grid">
     <button class="bigbtn" data-go="lab"><span class="em">⚛️</span><b>Laboratorio 3D</b><small>Gira moléculas con el dedo: agua, sal, concha, grafeno…</small></button>
     <button class="bigbtn" data-go="materiales"><span class="em">🧱</span><b>Materiales candidatos</b><small>Fichas con fuente, costo «por confirmar» y uso en Tampico.</small></button>
@@ -316,7 +317,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
 </section>
 
 <footer>
-  © 2026 Héctor Valencia · Fábrica de Materiales Imposibles v1.1<br>
+  © 2026 Héctor Valencia · Fábrica de Materiales Imposibles v1.2<br>
   Obra original de Héctor Valencia con apoyo de IA. Datos de terceros con su fuente y crédito; nada de eso se reclama como propio.<br>
   <span class="small">Gratis en prueba · Hecha en Tampico, Tamaulipas · Ciencia honesta, sin humo.</span>
 </footer>
@@ -334,7 +335,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
 
 <script>
 "use strict";
-/* Fábrica de Materiales Imposibles v1.1 — © 2026 Héctor Valencia */
+/* Fábrica de Materiales Imposibles v1.2 — © 2026 Héctor Valencia */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem("fmi_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("fmi_"+k,JSON.stringify(v))}catch(e){}}};
 let toastT=null;
@@ -616,6 +617,12 @@ z.innerHTML=`<p><span class="tag lit">👑 DUEÑO · PASE LIBRE A TODO</span></p
 <label class="f small">Plan Vecino $/mes</label><input type="number" id="precioVecino" value="${p.vecino}" min="0">
 <label class="f small">Plan Inventor $/mes</label><input type="number" id="precioInventor" value="${p.inventor}" min="0">
 <div class="row" style="margin-top:10px"><button class="btn alt" id="btnPrecios">💾 Guardar precios</button></div>
+<h3 style="margin-top:18px">💬 Tu WhatsApp de informes</h3>
+<p class="small mut">Escribe tu número con lada (10 dígitos). En tu celular aparece el botón «Pedir informes». Ojo derecho: en esta versión sin servidor, el número que guardes aquí solo se ve en este celular; para que lo vea todo el que abra el enlace, dime tu número y tu aprobación y lo dejo fijo en la app.</p>
+<input type="tel" id="waIn" inputmode="tel" maxlength="15" placeholder="Ej. 833 000 0000" value="${esc(LS.get("whatsapp",""))}">
+<div class="row" style="margin-top:10px"><button class="btn alt" id="btnWaGuardar">💾 Guardar mi WhatsApp</button></div>
+<h3 style="margin-top:18px">💳 Cobro con tarjeta</h3>
+<p class="small mut">Todavía «por confirmar»: la app no guarda datos de tarjetas de nadie, nunca. Cuando conectes tu cuenta de pagos (ej. Mercado Pago), aquí va tu enlace de pago y la gente paga en la página segura de ellos.</p>
 <h3 style="margin-top:18px">📣 Aviso en Inicio</h3>
 <input type="text" id="anuncioIn" maxlength="140" placeholder="Ej. Esta semana probamos el panel de concha" value="${esc(LS.get("anuncio",""))}">
 <div class="row" style="margin-top:10px"><button class="btn alt" id="btnAnuncio">💾 Guardar aviso</button></div>
@@ -631,6 +638,7 @@ z.innerHTML=`<p><span class="tag lit">👑 DUEÑO · PASE LIBRE A TODO</span></p
 <div class="row"><button class="btn alt" id="btnBloquear">🔒 Bloquear panel</button></div>
 <p class="small mut">Validación local con firma; el anti-reuso entre celulares llega con servidor al publicar. Derecho, sin fingir.</p>`;
 $("#btnPrecios").onclick=()=>{LS.set("precios",{vecino:Math.max(0,+$("#precioVecino").value||0),inventor:Math.max(0,+$("#precioInventor").value||0)});renderPlanes();toast("💲 Precios guardados")};
+$("#btnWaGuardar").onclick=()=>{const n=$("#waIn").value.replace(/\D/g,"");if(n.length<10){toast("Escribe tu número completo con lada 📱");return}LS.set("whatsapp",n);renderInformes();toast("💬 WhatsApp guardado")};
 $("#btnAnuncio").onclick=()=>{const a=$("#anuncioIn").value.trim();LS.set("anuncio",a);$("#anuncioCard").style.display=a?"block":"none";$("#anuncioTxt").textContent=a;toast("📣 Aviso guardado")};
 $("#btnBloquear").onclick=()=>{ownerOn=false;sessionStorage.removeItem("fmi_owner");renderDueno();toast("🔒 Panel bloqueado")};
 function renderCodigos(){const arr=LS.get("codigos",[]);$("#codLista").innerHTML=arr.length?arr.map((c,i)=>`<div class="card" style="background:var(--card2)"><p><b>${esc(c.codigo)}</b> ${c.activo?'<span class="tag lit">ACTIVO</span>':'<span class="tag ref">APAGADO</span>'}</p>
@@ -645,6 +653,12 @@ const codigo=generarCodigo(plan,diasIdx,usos);const arr=LS.get("codigos",[]);
 arr.unshift({codigo,plan,dias:DIAS[diasIdx],usos,usados:0,nota,activo:true,fecha:new Date().toISOString()});LS.set("codigos",arr);
 $("#codNuevo").innerHTML=`<div class="card" style="background:#713f1233;border-color:var(--amber)"><p class="small mut">Tu código nuevo (guárdalo o mándalo ya):</p><p style="font-size:24px;font-weight:900;letter-spacing:1px">${codigo}</p><p class="small">Plan ${PLANES[plan].n} · ${DIAS[diasIdx]?DIAS[diasIdx]+" días":"sin vencimiento"} · ${usos} uso(s)${nota?" · "+esc(nota):""}</p></div>`;
 renderCodigos();beep(1180)}}
+const WA_FIJO=""; /* número fijo público solo con aprobación de Héctor */
+function waNumero(){return (LS.get("whatsapp","")||WA_FIJO).replace(/\D/g,"")}
+function waLinkInformes(){const n=waNumero();const num=n.length===10?"52"+n:n;return "https://wa.me/"+num+"?text="+encodeURIComponent("Hola Héctor, quiero informes de la Fábrica de Materiales Imposibles ⚛️")}
+function renderInformes(){const c=$("#informesCard");if(c)c.style.display=waNumero().length>=10?"block":"none"}
+$("#btnInformes").addEventListener("click",()=>window.open(waLinkInformes(),"_blank"));
+renderInformes();
 renderDueno();
 
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
@@ -699,7 +713,7 @@ const f=crearFichaInventor();T("inventor-score",f.score>=3&&f.score<=98);
 T("pantallas",$$("section.screen").length===8);T("fichas-9",FICHAS.length===9);T("moleculas-8",Object.keys(MOLS).length===8);
 T("pin-hash", (await sha("prueba")).length>=8);
 for(const id of["inicio","lab","materiales","inventor","cuantico","prueba","planes","dueno"]){go(id);T("nav-"+id,$("#scr-"+id).classList.contains("on"))}
-go("inicio");T("prueba-veredicto",prVeredicto([{a:50,b:45},{a:51,b:46},{a:52,b:47},{a:50,b:44}]).includes("Vale la pena"));T("sin-desborde",document.documentElement.scrollWidth<=window.innerWidth+1);
+go("inicio");T("wa-link",waLinkInformes().startsWith("https://wa.me/"));T("prueba-veredicto",prVeredicto([{a:50,b:45},{a:51,b:46},{a:52,b:47},{a:50,b:44}]).includes("Vale la pena"));T("sin-desborde",document.documentElement.scrollWidth<=window.innerWidth+1);
 }catch(e){out.push("FAIL excepcion "+e.message)}
 const d=document.createElement("div");d.id="qaResults";d.textContent="QA:"+out.join(" | ");document.body.appendChild(d);document.title=out.some(o=>o.startsWith("FAIL"))?"QA-FAIL":"QA-PASS"})()}
 </script>
