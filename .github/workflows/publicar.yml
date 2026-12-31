@@ -1,4 +1,4 @@
-name: Publicar Fábrica de Materiales Imposibles v1.2
+name: Publicar Fábrica de Materiales Imposibles v1.3
 
 on:
   push:
@@ -49,13 +49,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publicar APK Android v1.2
+      - name: Publicar APK Android v1.3
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2
-          name: Fábrica de Materiales Imposibles v1.2
+          tag_name: v1.3
+          name: Fábrica de Materiales Imposibles v1.3
           body: |
-            Descarga para Android de la Fábrica de Materiales Imposibles v1.2.
+            Descarga para Android de la Fábrica de Materiales Imposibles v1.3.
             Laboratorio creativo de Héctor Valencia para inventar filtro de agua barato, pintura que enfría casas sin aire y baterías con materiales de la región de Tampico: moléculas en 3D, fichas de materiales candidatos con fuente y costo «por confirmar», inventor de materiales y VQE de hidrógeno en simulador local con experimento LiH preparado para IBM Quantum.
             Trae códigos de regalo 🎁 para la familia, panel 👑 con PIN y pase libre e intro oficial Héctor Valencia v22.4.
             © 2026 Héctor Valencia. Ciencia honesta: simulación, hipótesis y experimento real etiquetados por separado; ningún resultado se inventa.
