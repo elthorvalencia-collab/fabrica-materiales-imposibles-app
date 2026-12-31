@@ -1,4 +1,4 @@
-# Fábrica de Materiales Imposibles v1.0
+# Fábrica de Materiales Imposibles v1.1
 
 © 2026 Héctor Valencia · Laboratorio creativo independiente para inventar,
 con materiales de la región de Tampico-Altamira-Madero: filtro de agua
@@ -7,7 +7,7 @@ barato, pintura que enfría casas sin aire y baterías con materiales locales.
 - App: https://elthorvalencia-collab.github.io/fabrica-materiales-imposibles-app/
 - Descarga: https://elthorvalencia-collab.github.io/fabrica-materiales-imposibles-app/descarga.html
 - iPhone: https://elthorvalencia-collab.github.io/fabrica-materiales-imposibles-app/app/
-- APK Android v1.0: https://github.com/elthorvalencia-collab/fabrica-materiales-imposibles-app/releases/download/v1.0/fabrica-materiales-imposibles.apk
+- APK Android v1.1: https://github.com/elthorvalencia-collab/fabrica-materiales-imposibles-app/releases/download/v1.1/fabrica-materiales-imposibles.apk
 
 Trae laboratorio 3D de moléculas, 9 fichas de materiales candidatos con
 fuente y costo «por confirmar», inventor de materiales, VQE de hidrógeno en

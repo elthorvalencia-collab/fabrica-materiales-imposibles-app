@@ -85,7 +85,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
 <body>
 <header>
   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="11" fill="#fbbf24"/><g fill="none" stroke="#2dd4bf" stroke-width="4"><ellipse cx="50" cy="50" rx="44" ry="18"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(120 50 50)"/></g><circle cx="94" cy="50" r="6" fill="#fb7185"/><circle cx="28" cy="88" r="6" fill="#a78bfa"/><circle cx="28" cy="12" r="6" fill="#38bdf8"/></svg>
-  <div><h1>Fábrica de Materiales Imposibles</h1><div class="sub">Laboratorio de Héctor Valencia · Tampico · v1.0</div></div>
+  <div><h1>Fábrica de Materiales Imposibles</h1><div class="sub">Laboratorio de Héctor Valencia · Tampico · v1.1</div></div>
   <div class="sp"></div>
   <button class="iconbtn" id="btnSonido" title="Sonido" aria-label="Sonido">🔊</button>
   <button class="iconbtn" id="btnDuenoTop" title="Panel de dueño" aria-label="Panel de dueño">👑</button>
@@ -111,6 +111,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
     <button class="bigbtn" data-go="inventor"><span class="em">💡</span><b>Inventa el tuyo</b><small>Elige meta y materia prima y nace tu ficha de inventor.</small></button>
     <button class="bigbtn" data-go="cuantico"><span class="em">🖥️</span><b>Experimentos cuánticos</b><small>VQE de hidrógeno corriendo aquí mismo, y el plan IBM.</small></button>
     <button class="bigbtn" data-go="planes"><span class="em">🎁</span><b>Planes y regalo</b><small>Gratis en prueba. ¿Tienes código de regalo? Canjéalo.</small></button>
+    <button class="bigbtn" data-go="prueba"><span class="em">🐚</span><b>Prueba pintura de concha</b><small>Primera prueba física: registra temperaturas y la app saca el veredicto.</small></button>
     <button class="bigbtn" data-go="dueno"><span class="em">👑</span><b>Panel de dueño</b><small>Solo Héctor: PIN, precios y códigos para su familia.</small></button>
   </div>
   <div class="card">
@@ -250,6 +251,43 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
   </div>
 </section>
 
+<!-- ============ PRUEBA PINTURA DE CONCHA ============ -->
+<section class="screen" id="scr-prueba">
+  <div class="card" style="margin-top:0">
+    <h3>🐚 Primera prueba física: pintura fresca de concha</h3>
+    <p class="small">Dos placas iguales de 30×30 cm al mismo sol: <b>A</b> con pintura blanca común y <b>B</b> con la misma pintura mezclada con concha de ostión molida fina (1 parte de polvo por 3 de pintura, por peso). Secar 24 h a la sombra y medir de 12:00 a 15:00 cada media hora.</p>
+    <p class="small mut">⚠️ Al moler concha: mascarilla y lentes, el polvo no se respira. Referencia con crédito: Purdue reportó 95.5% de reflectancia solar en su pintura CaCO₃-acrílica patentada; la nuestra es formulación propia y se mide propia. Esto mide temperatura de superficie, no ahorro de luz.</p>
+    <p class="small"><b>Criterio honesto:</b> vale la pena seguir si B se mantiene <b>≥3 °C más fría</b> que A en la mayoría de lecturas. Si la diferencia es &lt;1 °C, no salió y se anota derecho.</p>
+  </div>
+  <div class="card">
+    <h3>🌡️ Registrar lectura</h3>
+    <div class="row">
+      <label class="small">Aire a la sombra °C<input type="number" step="0.1" inputmode="decimal" id="prAire" placeholder="32.0"></label>
+      <label class="small">Placa A °C<input type="number" step="0.1" inputmode="decimal" id="prA" placeholder="48.0"></label>
+      <label class="small">Placa B concha °C<input type="number" step="0.1" inputmode="decimal" id="prB" placeholder="44.0"></label>
+    </div>
+    <input type="text" id="prNota" placeholder="Nota: nubes, viento, hora… (opcional)" style="margin-top:10px">
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnPrGuardar">💾 Guardar lectura</button>
+      <button class="btn alt" id="btnPrCompartir">📲 Compartir resultado</button>
+    </div>
+    <div id="prVeredicto" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h3>📋 Lecturas guardadas</h3>
+    <div id="prLista"><p class="small mut">Todavía no hay lecturas. La primera se guarda aquí, en tu celular.</p></div>
+    <button class="btn alt" id="btnPrBorrar" style="margin-top:10px">🗑️ Borrar lecturas</button>
+  </div>
+  <div class="card">
+    <h3>🧰 Lista de materiales</h3>
+    <p class="small">☐ 2 placas iguales 30×30 cm (lámina o fibrocemento)<br>
+    ☐ Concha de ostión limpia (lavar, hervir 10 min, secar, moler, tamizar)<br>
+    ☐ Pintura acrílica blanca común · ☐ Brocha · ☐ Báscula de cocina<br>
+    ☐ Termómetro infrarrojo o de contacto · ☐ Mascarilla y lentes<br>
+    <span class="mut">Costo: por confirmar, todo local. Anota la receta exacta que uses.</span></p>
+  </div>
+</section>
+
 <!-- ============ PLANES ============ -->
 <section class="screen" id="scr-planes">
   <div class="card" style="margin-top:0">
@@ -278,7 +316,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
 </section>
 
 <footer>
-  © 2026 Héctor Valencia · Fábrica de Materiales Imposibles v1.0<br>
+  © 2026 Héctor Valencia · Fábrica de Materiales Imposibles v1.1<br>
   Obra original de Héctor Valencia con apoyo de IA. Datos de terceros con su fuente y crédito; nada de eso se reclama como propio.<br>
   <span class="small">Gratis en prueba · Hecha en Tampico, Tamaulipas · Ciencia honesta, sin humo.</span>
 </footer>
@@ -296,7 +334,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:22px 14px 6px
 
 <script>
 "use strict";
-/* Fábrica de Materiales Imposibles v1.0 — © 2026 Héctor Valencia */
+/* Fábrica de Materiales Imposibles v1.1 — © 2026 Héctor Valencia */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem("fmi_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("fmi_"+k,JSON.stringify(v))}catch(e){}}};
 let toastT=null;
@@ -610,6 +648,45 @@ renderCodigos();beep(1180)}}
 renderDueno();
 
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+/* ===== Prueba pintura de concha: registro local ===== */
+const PR_KEY="fmi_prueba_concha";
+function prLecturas(){try{return JSON.parse(localStorage.getItem(PR_KEY)||"[]")}catch(e){return[]}}
+function prVeredicto(L){
+  if(!L.length)return "";
+  const difs=L.map(x=>x.a-x.b), prom=difs.reduce((t,d)=>t+d,0)/difs.length;
+  const ganan=difs.filter(d=>d>=3).length;
+  let v;
+  if(L.length>=4&&ganan>L.length/2)v="✅ <b>Vale la pena seguir:</b> la placa de concha se mantuvo ≥3 °C más fría en la mayoría de lecturas. Siguiente: pedazo de azotea real y medir adentro del cuarto.";
+  else if(prom<1)v="❌ <b>No salió todavía:</b> diferencia promedio menor a 1 °C. Se anota derecho: ajustar receta (más polvo fino u otra base) o cambiar de material.";
+  else v="🟡 <b>Señal débil:</b> hay diferencia pero no llega al criterio. Repetir otro día despejado y revisar receta antes de concluir.";
+  return `<p class="small">${v}<br>Diferencia promedio A−B: <b>${prom.toFixed(1)} °C</b> en ${L.length} lectura(s); ≥3 °C en ${ganan}.</p>`;
+}
+function renderPrueba(){
+  const L=prLecturas(), box=$("#prLista");
+  $("#prVeredicto").innerHTML=prVeredicto(L);
+  if(!L.length){box.innerHTML='<p class="small mut">Todavía no hay lecturas. La primera se guarda aquí, en tu celular.</p>';return}
+  box.innerHTML=L.map((x,i)=>`<p class="small"><b>${x.hora}</b> · Aire ${x.aire}°C · A ${x.a}°C · B ${x.b}°C · <b>diferencia ${(x.a-x.b).toFixed(1)} °C</b>${x.nota?" · "+x.nota:""}</p>`).join("");
+}
+$("#btnPrGuardar").addEventListener("click",()=>{
+  const aire=parseFloat($("#prAire").value),a=parseFloat($("#prA").value),b=parseFloat($("#prB").value);
+  if([aire,a,b].some(isNaN)){toast("Escribe las tres temperaturas, socio 🌡️");return}
+  const L=prLecturas();
+  L.push({hora:new Date().toLocaleString("es-MX",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}),aire,a,b,nota:$("#prNota").value.trim()});
+  localStorage.setItem(PR_KEY,JSON.stringify(L));
+  $("#prNota").value="";renderPrueba();beep(760);toast("Lectura guardada ✅");
+});
+$("#btnPrBorrar").addEventListener("click",()=>{localStorage.removeItem(PR_KEY);renderPrueba();toast("Lecturas borradas")});
+$("#btnPrCompartir").addEventListener("click",()=>{
+  const L=prLecturas();
+  if(!L.length){toast("Primero guarda una lectura, socio");return}
+  const difs=L.map(x=>x.a-x.b),prom=(difs.reduce((t,d)=>t+d,0)/difs.length).toFixed(1);
+  const txt=`🐚 Prueba pintura de concha — Fábrica de Materiales Imposibles\nLecturas: ${L.length} · Diferencia promedio A−B: ${prom} °C\n`+L.map(x=>`${x.hora}: aire ${x.aire}°C, A ${x.a}°C, B ${x.b}°C`).join("\n")+`\n© 2026 Héctor Valencia · Ciencia honesta, sin humo.`;
+  if(navigator.share)navigator.share({text:txt}).catch(()=>{});
+  else{location.href="https://wa.me/?text="+encodeURIComponent(txt)}
+});
+renderPrueba();
+
 /* Enlace directo a una pantalla (?scr=lab) */
 const scrParam=new URLSearchParams(location.search).get("scr");
 if(scrParam&&document.getElementById("scr-"+scrParam))go(scrParam);
@@ -619,10 +696,10 @@ try{const r=correrVQE(220,0);T("vqe-exacto-1.1373",Math.abs(r.exacta+1.1373)<0.0
 const c=generarCodigo("inventor",2,5);const l=leerCodigo(c);T("codigo-regalo-roundtrip",!!l&&l.plan==="inventor"&&l.dias===365&&l.usos===5);
 T("codigo-falso-rechazado",!!(leerCodigo("FMI-AAAA-AAAA-AAAA")||{}).error||leerCodigo("FMI-AAAA-AAAA-AAAA")===null);
 const f=crearFichaInventor();T("inventor-score",f.score>=3&&f.score<=98);
-T("pantallas",$$("section.screen").length===7);T("fichas-9",FICHAS.length===9);T("moleculas-8",Object.keys(MOLS).length===8);
+T("pantallas",$$("section.screen").length===8);T("fichas-9",FICHAS.length===9);T("moleculas-8",Object.keys(MOLS).length===8);
 T("pin-hash", (await sha("prueba")).length>=8);
-for(const id of["inicio","lab","materiales","inventor","cuantico","planes","dueno"]){go(id);T("nav-"+id,$("#scr-"+id).classList.contains("on"))}
-go("inicio");T("sin-desborde",document.documentElement.scrollWidth<=window.innerWidth+1);
+for(const id of["inicio","lab","materiales","inventor","cuantico","prueba","planes","dueno"]){go(id);T("nav-"+id,$("#scr-"+id).classList.contains("on"))}
+go("inicio");T("prueba-veredicto",prVeredicto([{a:50,b:45},{a:51,b:46},{a:52,b:47},{a:50,b:44}]).includes("Vale la pena"));T("sin-desborde",document.documentElement.scrollWidth<=window.innerWidth+1);
 }catch(e){out.push("FAIL excepcion "+e.message)}
 const d=document.createElement("div");d.id="qaResults";d.textContent="QA:"+out.join(" | ");document.body.appendChild(d);document.title=out.some(o=>o.startsWith("FAIL"))?"QA-FAIL":"QA-PASS"})()}
 </script>
